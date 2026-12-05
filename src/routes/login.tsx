@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { formatPrice } from "@/lib/data";
 import { useSaved } from "@/lib/saved";
 import { cn } from "@/lib/utils";
-import { AUTH_RETURN_KEY, loginAccount, loginWithGoogle, registerAccount, requestPasswordReset } from "@/lib/auth";
+import { AUTH_RETURN_KEY, loginAccount, loginWithGoogle, registerAccount, requestPasswordReset, useSacAuth } from "@/lib/auth";
 import { useBookings } from "@/lib/bookings";
 import { usePublicEventListings } from "@/lib/event-listings";
 
@@ -116,6 +116,11 @@ function ProfilePage() {
     if (returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")) window.location.assign(returnTo);
     else void router.navigate({ to: "/" });
   }, [router]);
+
+  const auth = useSacAuth();
+  useEffect(() => {
+    if (auth.ready && auth.account) finishLogin();
+  }, [auth.ready, auth.account, finishLogin]);
 
   const handleGoogle = useCallback(async () => {
     setError("");
