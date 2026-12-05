@@ -1,0 +1,14 @@
+[
+ {"capability":"code","source":"TanStack Start frontend (sac-events-hub-main)","outcome":"migrate","status":"in_progress","next_action":"copy routes, components, styles, assets"},
+ {"capability":"api","source":"PHP API /api/v1 (auth.php, sac.php, media)","outcome":"migrate","status":"in_progress","next_action":"port to TanStack server route backed by Lovable Cloud"},
+ {"capability":"schema","source":"MySQL schema.sql (14 tables)","outcome":"migrate","status":"in_progress","next_action":"recreate in Lovable Cloud"},
+ {"capability":"records","source":"MySQL sac_suite","outcome":"migrate","status":"pending","next_action":"user exports CSV/JSON per table from phpMyAdmin"},
+ {"capability":"auth_identities","source":"users table (PHP sessions, bcrypt)","outcome":"migrate","status":"pending","next_action":"user exports users table; import with first-login email verification + new password"},
+ {"capability":"authorization","source":"user_roles (member/organizer/admin/verified_organizer)","outcome":"migrate","status":"in_progress","next_action":"server-side role checks"},
+ {"capability":"google_sign_in","source":"Google Identity Services + GOOGLE_CLIENT_ID","outcome":"replace with Lovable Cloud Google sign-in","status":"in_progress","next_action":"configure provider"},
+ {"capability":"uploaded_files","source":"private storage path (JPEG files)","outcome":"migrate to Cloud storage","status":"pending","next_action":"user supplies upload folder files if any exist"},
+ {"capability":"rate_limits","source":"api_rate_limits table","outcome":"replaced by Lovable Cloud auth rate limiting","status":"accepted","next_action":"none"},
+ {"capability":"audit_log","source":"audit_log table","outcome":"migrate","status":"in_progress","next_action":"write on admin moderation"},
+ {"capability":"cutover","source":"api.saccommunity.com","outcome":"frontend uses same-origin /api/v1","status":"pending","next_action":"publish; point domain later"},
+ {"capability":"verification","source":"-","outcome":"-","status":"pending","next_action":"browser + API checks"}
+]

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (SAC COMMUNITY)
+- The app's API lives at `/api/v1/*` in `src/routes/api/v1/$.ts`, dispatching to `src/lib/sac-api.server.ts` (a port of the original PHP API); frontend libs keep calling it via `apiRequest` in `src/lib/api.ts`. Why: keeps the migrated frontend unchanged.
+- App tables are reached only by the service role inside that API, which authenticates the bearer token and checks ownership/roles itself; tables have RLS on with no client policies. Why: mirrors the old server-side authorization.
+- Uploaded images go to the private `media` storage bucket with a `media_files` row; public ones are served by `/api/v1/media/{id}`, private account photos via short-lived signed URLs.
+- Original (MySQL) user IDs map to Cloud accounts through `public.legacy_users`; `claim_legacy_account` links and re-points records once a user signs in with a verified matching email. Why: imported users verify email and set a new password on first visit.
+
