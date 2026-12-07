@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(adminEventsQuery),
   component: AdminPanel,
-  errorComponent: ({ error, reset }) => <section className="mx-auto min-h-[60vh] max-w-xl px-6 pb-16 pt-32 text-center"><ShieldCheck className="mx-auto mb-5 h-10 w-10 text-primary" /><h1 className="font-display text-4xl tracking-normal">Admin access</h1><p className="my-6 text-muted-foreground">{error.message}</p><div className="flex justify-center gap-3"><Button asChild variant="outline"><Link to="/my-sac">My account</Link></Button><Button onClick={reset}>Try again</Button></div></section>,
+  errorComponent: ({ error, reset }) => <section className="mx-auto min-h-[60vh] max-w-xl px-6 pb-16 pt-32 text-center"><ShieldCheck className="mx-auto mb-5 h-10 w-10 text-primary" /><h1 className="font-display text-4xl tracking-normal">Admin access</h1><p className="my-6 text-muted-foreground">{error instanceof Error ? error.message : "Could not open the admin panel."}</p><div className="flex justify-center gap-3"><Button asChild variant="outline"><Link to="/my-sac">My account</Link></Button><Button onClick={reset}>Try again</Button></div></section>,
 });
 
 const statuses = ["pending_review", "needs_changes", "published", "cancelled"] as const;
