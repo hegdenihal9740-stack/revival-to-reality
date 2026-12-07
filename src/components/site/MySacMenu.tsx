@@ -5,6 +5,9 @@ import { openAccountInformation } from "./AccountInformation";
 import { cn } from "@/lib/utils";
 import { MyAvatar } from "./MyAvatar";
 import { useHasCommunityProfile } from "@/lib/community-profile";
+import { useSacAccount } from "@/lib/auth";
+import { hasAdminAccess } from "@/lib/admin";
+import { Button } from "@/components/ui/button";
 
 export type Row = { label: string; to?: string; tab?: string; community?: boolean; accountInfo?: boolean };
 const myEventRows: Row[] = [
@@ -32,6 +35,7 @@ const rowCls = "block px-4 py-1.5 text-[13px] font-medium transition-colors hove
 export function MySacMenu({ open, onClose, top }: { open: boolean; onClose: () => void; top: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const hasCommunity = useHasCommunityProfile();
+  const isAdmin = hasAdminAccess(useSacAccount());
 
   useEffect(() => {
     if (!open) return;
@@ -71,6 +75,7 @@ export function MySacMenu({ open, onClose, top }: { open: boolean; onClose: () =
             Edit Profile
           </button>
         </div>
+        {isAdmin && <Button asChild variant="ghost" className="w-full justify-start"><Link to="/admin" onClick={onClose}>Admin panel</Link></Button>}
         {sections.map((s) => (
           <div key={s.title} className="border-b border-ink-border py-2">
             <div className="px-4 pb-1 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">{s.title}</div>

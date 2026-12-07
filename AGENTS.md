@@ -34,4 +34,5 @@ use the editor.
 - App tables are reached only by the service role inside that API, which authenticates the bearer token and checks ownership/roles itself; tables have RLS on with no client policies. Why: mirrors the old server-side authorization.
 - Uploaded images go to the private `media` storage bucket with a `media_files` row; public ones are served by `/api/v1/media/{id}`, private account photos via short-lived signed URLs.
 - Original (MySQL) user IDs map to Cloud accounts through `public.legacy_users`; `claim_legacy_account` links and re-points records once a user signs in with a verified matching email. Why: imported users verify email and set a new password on first visit.
+- Admin UI lives under the client-only `_authenticated` layout, validates roles before loading, and calls the existing server-authorized API; credentials never belong in app code. Why: private moderation must remain inaccessible to non-admins even on direct requests.
 

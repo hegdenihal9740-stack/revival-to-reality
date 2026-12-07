@@ -3,6 +3,8 @@ import { Menu, X, ArrowLeft, ChevronRight, Users, User, Info, Bookmark, LayoutDa
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useSacAccount } from "@/lib/auth";
+import { hasAdminAccess } from "@/lib/admin";
+import { Button } from "@/components/ui/button";
 import { SearchBar } from "./SearchBar";
 
 const nav = [
@@ -32,7 +34,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const signedIn = !!useSacAccount();
+  const account = useSacAccount();
+  const signedIn = !!account;
+  const isAdmin = hasAdminAccess(account);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -104,6 +108,7 @@ export function Header() {
                 Log in
               </Link>
             )}
+            {isAdmin && <Button asChild variant="outline" size="sm" className="hidden md:inline-flex"><Link to="/admin">Admin panel</Link></Button>}
             <button ref={menuButtonRef} aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="grid h-11 w-11 place-items-center opacity-85 transition-opacity hover:opacity-100 md:h-10 md:w-10">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -156,6 +161,7 @@ export function Header() {
             }
             return <Link key={label} to={to} aria-current={active ? "page" : undefined} className={row}>{body}</Link>;
           })}
+          {isAdmin && <Button asChild variant="ghost" className="justify-start text-ink-foreground"><Link to="/admin"><LayoutDashboard />Admin panel</Link></Button>}
           <Link to="/list-event" className="mx-1 mt-2 flex h-11 shrink-0 items-center justify-center rounded-xl bg-primary text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-[0_8px_24px_-10px_var(--color-primary)] transition-transform hover:-translate-y-0.5 md:hidden">
             List an event
           </Link>

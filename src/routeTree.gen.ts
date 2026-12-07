@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ArtsRouteImport } from './routes/arts'
 import { Route as AthletesRouteImport } from './routes/athletes'
 import { Route as CommunityProfileRouteImport } from './routes/community-profile'
@@ -24,6 +25,7 @@ import { Route as OrganizerDashboardRouteImport } from './routes/organizer-dashb
 import { Route as OrganizersRouteImport } from './routes/organizers'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AccountTicketsRouteImport } from './routes/account.tickets'
 import { Route as CommunityHandleRouteImport } from './routes/community.$handle'
 import { Route as EventSlugRouteImport } from './routes/event.$slug'
@@ -33,6 +35,10 @@ import { Route as ApiV1SplatRouteImport } from './routes/api/v1/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtsRoute = ArtsRouteImport.update({
@@ -105,6 +111,11 @@ const SportsRoute = SportsRouteImport.update({
   path: '/sports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AccountTicketsRoute = AccountTicketsRouteImport.update({
   id: '/account/tickets',
   path: '/account/tickets',
@@ -147,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/organizers': typeof OrganizersRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sports': typeof SportsRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/account/tickets': typeof AccountTicketsRoute
   '/community/$handle': typeof CommunityHandleRoute
   '/event/$slug': typeof EventSlugRoute
@@ -169,6 +181,7 @@ export interface FileRoutesByTo {
   '/organizers': typeof OrganizersRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sports': typeof SportsRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/account/tickets': typeof AccountTicketsRoute
   '/community/$handle': typeof CommunityHandleRoute
   '/event/$slug': typeof EventSlugRoute
@@ -178,6 +191,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/arts': typeof ArtsRoute
   '/athletes': typeof AthletesRoute
   '/community-profile': typeof CommunityProfileRoute
@@ -192,6 +206,7 @@ export interface FileRoutesById {
   '/organizers': typeof OrganizersRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sports': typeof SportsRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/account/tickets': typeof AccountTicketsRoute
   '/community/$handle': typeof CommunityHandleRoute
   '/event/$slug': typeof EventSlugRoute
@@ -216,6 +231,7 @@ export interface FileRouteTypes {
     | '/organizers'
     | '/reset-password'
     | '/sports'
+    | '/admin'
     | '/account/tickets'
     | '/community/$handle'
     | '/event/$slug'
@@ -238,6 +254,7 @@ export interface FileRouteTypes {
     | '/organizers'
     | '/reset-password'
     | '/sports'
+    | '/admin'
     | '/account/tickets'
     | '/community/$handle'
     | '/event/$slug'
@@ -246,6 +263,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/arts'
     | '/athletes'
     | '/community-profile'
@@ -260,6 +278,7 @@ export interface FileRouteTypes {
     | '/organizers'
     | '/reset-password'
     | '/sports'
+    | '/_authenticated/admin'
     | '/account/tickets'
     | '/community/$handle'
     | '/event/$slug'
@@ -269,6 +288,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ArtsRoute: typeof ArtsRoute
   AthletesRoute: typeof AthletesRoute
   CommunityProfileRoute: typeof CommunityProfileRoute
@@ -297,6 +317,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/arts': {
@@ -397,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/account/tickets': {
       id: '/account/tickets'
       path: '/account/tickets'
@@ -435,8 +469,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ArtsRoute: ArtsRoute,
   AthletesRoute: AthletesRoute,
   CommunityProfileRoute: CommunityProfileRoute,
